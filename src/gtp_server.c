@@ -96,6 +96,6 @@ gtp_server_init(struct gtp_server *s, void *ctx,
 int
 gtp_server_destroy(struct gtp_server *s)
 {
-	__clear_bit(GTP_FL_RUNNING_BIT, &s->s.flags);
+	/* INET_FL_RUNNING_BIT is cleared by inet_server_destroy() itself */
 	return inet_server_destroy(&s->s);
 }
