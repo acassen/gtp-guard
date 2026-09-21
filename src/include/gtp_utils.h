@@ -36,7 +36,7 @@ const char *gtp_msgtype2str(int, int);
 const char *gtpc_cause2str(int);
 
 /* GTPv1 */
-int gtp1_ie_apn_extract(struct gtp1_ie_apn *, char *, size_t);
+int gtp1_ie_apn_extract(struct gtp1_ie_apn *, char *, size_t, uint8_t *);
 size_t gtp1_get_header_len(struct gtp1_hdr *);
 uint8_t *gtp1_get_ie_offset(uint8_t, uint8_t *, uint8_t *);
 uint8_t *gtp1_get_ie(uint8_t type, struct pkt_buffer *);

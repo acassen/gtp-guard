@@ -121,12 +121,20 @@ gtp1_ie_add_tail(struct pkt_buffer *pbuff, uint16_t ie_length)
 }
 
 int
-gtp1_ie_apn_extract(struct gtp1_ie_apn *apn, char *buffer, size_t size)
+gtp1_ie_apn_extract(struct gtp1_ie_apn *apn, char *buffer, size_t size, uint8_t *pkt_end)
 {
-	uint8_t *cp, *end = apn->apn+ntohs(apn->h.length);
+	uint8_t *cp, *end = apn->apn + ntohs(apn->h.length);
 	size_t offset = 0;
 
-	for (cp = apn->apn; cp < end; cp+=*cp+1) {
+	/* Clamp source end to packet end */
+	if (end > pkt_end)
+		end = pkt_end;
+	if (end <= apn->apn)
+		return -1;
+
+	for (cp = apn->apn; cp < end; cp += *cp+1) {
+		if (cp + 1 + *cp > end)
+			return -1;
 		if (offset + *cp > size)
 			return -1;
 		memcpy(buffer+offset, cp+1, *cp);

@@ -291,7 +291,7 @@ gtp1_create_pdp_request_hdl(struct gtp_server *srv, struct sockaddr_storage *add
 	}
 	ie_apn = (struct gtp1_ie_apn *) cp;
 	memset(apn_str, 0, 64);
-	err = gtp1_ie_apn_extract(ie_apn, apn_str, 63);
+	err = gtp1_ie_apn_extract(ie_apn, apn_str, 63, pkt_buffer_end(srv->s.pbuff));
 	if (err) {
 		log_message(LOG_INFO, "%s(): Error parsing Access-Point-Name IE. ignoring..."
 				    , __FUNCTION__);
