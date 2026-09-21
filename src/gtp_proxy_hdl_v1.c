@@ -79,6 +79,11 @@ gtp1_gsn_address_masq(struct gtp_server *srv, int direction)
 	if (!cp)
 		return -1;
 
+	/* 3-byte TLV header + 4-byte ipv4 body must fit before masquerading */
+	if (cp + sizeof(struct gtp1_ie) + sizeof(uint32_t) > pkt_buffer_end(srv->s.pbuff)) {
+		log_message(LOG_INFO, "%s(): truncated GSN-Address IE. ignoring." , __FUNCTION__);
+		return -1;
+	}
 	gsn_address_c = (uint32_t *) (cp + sizeof(struct gtp1_ie));
 	*gsn_address_c = ((struct sockaddr_in *) &s->s.addr)->sin_addr.s_addr;
 	return 0;
