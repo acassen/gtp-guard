@@ -328,6 +328,10 @@ gtpc_create_session_request_hdl(struct gtp_server *srv, struct sockaddr_storage 
 	if (!teid) {
 		log_message(LOG_INFO, "%s(): Error while xlat. ignoring..."
 				    , __FUNCTION__);
+		if (!retransmit && s) {
+			gtp_session_destroy(s);
+			s = NULL;
+		}
 		goto end;
 	}
 
