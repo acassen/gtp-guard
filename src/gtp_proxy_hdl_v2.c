@@ -310,7 +310,13 @@ gtpc_create_session_request_hdl(struct gtp_server *srv, struct sockaddr_storage 
 	imsi = bcd_to_int64(ie_imsi->imsi, size);
 	c = gtp_conn_get_by_imsi(imsi);
 	if (!c) {
-		c = gtp_conn_alloc(imsi, 0, 0);
+		/* reuse the existing session's conn to not leave one orphaned */
+		if (retransmit && s && s->conn) {
+			c = s->conn;
+			gtp_conn_get(c);
+		}
+		else
+			c = gtp_conn_alloc(imsi, 0, 0);
 	}
 
 	/* Rewrite IMSI if needed */
