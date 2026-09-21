@@ -6,3 +6,6 @@ build
 subprojects/libbpf
 subprojects/libxdp
 subprojects/.wraplock
+
+# security suite artifacts
+results
