@@ -235,6 +235,7 @@ gtpc_create_session_request_hdl(struct gtp_server *srv, struct sockaddr_storage 
 	char apn_str[64];
 	char apn_plmn[64];
 	int err;
+	size_t size;
 
 	/* Retransmission detection: Operating in a tranparent
 	 * way in order to preserve transitivity of messages, so
@@ -301,7 +302,12 @@ gtpc_create_session_request_hdl(struct gtp_server *srv, struct sockaddr_storage 
 	}
 
 	ie_imsi = (struct gtp_ie_imsi *) cp;
-	imsi = bcd_to_int64(ie_imsi->imsi, ntohs(ie_imsi->h.length));
+	size = ntohs(ie_imsi->h.length);
+	if (size > sizeof(ie_imsi->imsi))
+		size = sizeof(ie_imsi->imsi);
+	if (cp + sizeof(struct gtp_ie) + size > pkt_buffer_end(srv->s.pbuff))
+		size = pkt_buffer_end(srv->s.pbuff) - cp - sizeof(struct gtp_ie);
+	imsi = bcd_to_int64(ie_imsi->imsi, size);
 	c = gtp_conn_get_by_imsi(imsi);
 	if (!c) {
 		c = gtp_conn_alloc(imsi, 0, 0);
