@@ -85,13 +85,17 @@ gtp1_get_ie_offset(uint8_t type, uint8_t *buffer, uint8_t *end)
 	struct gtp1_ie *ie;
 
 	for (cp = buffer; cp < end; cp += offset) {
-		if (*cp == type)
-			return cp;
+		ie = (struct gtp1_ie *) cp;
 		if (*cp < 0x80) {
+			if (*cp == type && cp + 1 + gtp1_ie_len[*cp].len <= end)
+				return cp;
 			offset = gtp1_ie_len[*cp].len + 1;
 			continue;
 		}
-		ie = (struct gtp1_ie *) cp;
+		if (cp + sizeof(*ie) > end)
+			return NULL;
+		if (*cp == type && cp + sizeof(*ie) + ntohs(ie->length) <= end)
+			return cp;
 		offset = sizeof(*ie) + ntohs(ie->length);
 	}
 

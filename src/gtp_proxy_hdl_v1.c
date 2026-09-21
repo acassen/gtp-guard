@@ -50,6 +50,9 @@ gtp1_gsn_address_get(struct pkt_buffer *pbuff, uint32_t **gsn_c, uint32_t **gsn_
 	if (!cp)
 		return -1;
 
+	/* 3-byte TLV header + 4-byte ipv4 body must fit in the packet */
+	if (cp + sizeof(struct gtp1_ie) + sizeof(uint32_t) > pkt_buffer_end(pbuff))
+		return -1;
 	*gsn_c = (uint32_t *) (cp + sizeof(struct gtp1_ie));
 	ie = (struct gtp1_ie *) cp;
 	cp = gtp1_get_ie_offset(GTP1_IE_GSN_ADDRESS_TYPE, cp+sizeof(struct gtp1_ie)+ntohs(ie->length)
@@ -57,6 +60,11 @@ gtp1_gsn_address_get(struct pkt_buffer *pbuff, uint32_t **gsn_c, uint32_t **gsn_
 	if (!cp)
 		return -1;
 
+	/* Second GSN may be truncated at packet end */
+	if (cp + sizeof(struct gtp1_ie) + sizeof(uint32_t) > pkt_buffer_end(pbuff)) {
+		*gsn_u = NULL;
+		return -1;
+	}
 	*gsn_u = (uint32_t *) (cp + sizeof(struct gtp1_ie));
 	return 0;
 }
