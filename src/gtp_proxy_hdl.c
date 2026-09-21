@@ -106,17 +106,17 @@ gtpc_proxy_handle(struct gtp_server *srv, struct sockaddr_storage *addr)
 	struct gtp_hdr *gtph = (struct gtp_hdr *) srv->s.pbuff->head;
 
 	/* Only support GTPv1 & GTPv2 */
-	if (*(gtpc_msg_hdl[gtph->version].hdl))
-		return (*(gtpc_msg_hdl[gtph->version].hdl)) (srv, addr);
+	if (gtph->version > 2 || !*(gtpc_msg_hdl[gtph->version].hdl)) {
+		log_message(LOG_INFO, "%s(): GTP Version %d not supported."
+				      " Ignoring ingress datagram from [%s]:%d"
+				    , __FUNCTION__
+				    , gtph->version
+				    , inet_sockaddrtos(addr)
+				    , ntohs(inet_sockaddrport(addr)));
+		return NULL;
+	}
 
-	log_message(LOG_INFO, "%s(): GTP Version %d not supported."
-			      " Ignoring ingress datagram from [%s]:%d"
-			    , __FUNCTION__
-			    , gtph->version
-			    , inet_sockaddrtos(addr)
-			    , ntohs(inet_sockaddrport(addr)));
-
-	return NULL;
+	return (*(gtpc_msg_hdl[gtph->version].hdl)) (srv, addr);
 }
 
 int
