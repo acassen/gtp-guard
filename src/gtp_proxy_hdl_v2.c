@@ -125,6 +125,9 @@ gtp_append_gtpu(struct gtp_server *srv, struct gtp_session *s, int direction, vo
 	struct gtp_ie_eps_bearer_id *bearer_id = arg;
 	struct gtp_f_teid f_teid;
 
+	if (!gtp_ie_body_len_ok((struct gtp_ie *) ie_buffer,
+				 pkt_buffer_end(srv->s.pbuff), GTP_IE_F_TEID_V4_LEN))
+		return NULL;
 	f_teid.version = 2;
 	f_teid.teid_grekey = (uint32_t *) (ie_buffer + offsetof(struct gtp_ie_f_teid, teid_grekey));
 	f_teid.ipv4 = (uint32_t *) (ie_buffer + offsetof(struct gtp_ie_f_teid, ipv4));
@@ -182,7 +185,8 @@ gtpc_session_xlat(struct gtp_server *srv, struct gtp_session *s, int direction)
 	if (!cp)
 		return teid;
 
-	size = pkt_buffer_size(srv->s.pbuff) - (cp - srv->s.pbuff->head);
+	size = pkt_buffer_len(srv->s.pbuff) - (cp - srv->s.pbuff->head);
+	size = (size > sizeof(struct gtp_ie)) ? size - sizeof(struct gtp_ie) : 0;
 	cp_bid = gtp_get_ie_offset(GTP_IE_EPS_BEARER_ID_TYPE, cp, size, sizeof(struct gtp_ie));
 	bearer_id = (cp_bid) ? (struct gtp_ie_eps_bearer_id *) cp_bid : NULL;
 	ie = (struct gtp_ie *) cp;

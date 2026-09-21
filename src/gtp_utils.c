@@ -657,6 +657,8 @@ gtp_foreach_ie(uint8_t type, uint8_t *buffer, size_t buffer_offset, uint8_t *buf
 	struct gtp_ie *ie;
 
 	for (cp = buffer+offset; cp < buffer_end && cp < end; cp += offset) {
+		if (cp + sizeof(struct gtp_ie) > buffer_end || cp + sizeof(struct gtp_ie) > end)
+			break;
 		ie = (struct gtp_ie *) cp;
 		offset = sizeof(struct gtp_ie) + ntohs(ie->length);
 		if (cp + offset > buffer_end || cp + offset > end)
