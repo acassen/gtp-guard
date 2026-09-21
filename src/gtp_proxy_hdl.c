@@ -51,6 +51,9 @@ gtpc_retransmit_detected(struct gtp_server *srv)
 		cp = gtp_get_ie(GTP_IE_F_TEID_TYPE, srv->s.pbuff);
 		if (!cp)
 			return NULL;
+		if (!gtp_ie_body_len_ok((struct gtp_ie *) cp,
+				pkt_buffer_end(srv->s.pbuff), GTP_IE_F_TEID_V4_LEN))
+			return NULL;
 		f_teid.teid_grekey = (uint32_t *) (cp + offsetof(struct gtp_ie_f_teid, teid_grekey));
 		f_teid.ipv4 = (uint32_t *) (cp + offsetof(struct gtp_ie_f_teid, ipv4));
 		teid = gtp_teid_get(ctx->gtpc_teid_tab, &f_teid);

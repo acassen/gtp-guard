@@ -610,6 +610,13 @@ gtp_dump_ie(uint8_t *buffer, size_t size)
 	return 0;
 }
 
+bool
+gtp_ie_body_len_ok(struct gtp_ie *ie, uint8_t *end, size_t min_body)
+{
+	return ntohs(ie->length) >= min_body &&
+		(uint8_t *) ie + sizeof(struct gtp_ie) + min_body <= end;
+}
+
 uint8_t *
 gtp_get_ie_offset(uint8_t type, uint8_t *buffer, size_t size, size_t off)
 {
@@ -618,6 +625,8 @@ gtp_get_ie_offset(uint8_t type, uint8_t *buffer, size_t size, size_t off)
 	struct gtp_ie *ie;
 
 	for (cp = buffer+offset; cp < end; cp += offset) {
+		if (cp + sizeof(struct gtp_ie) > end)
+			break;
 		ie = (struct gtp_ie *) cp;
 		if (ie->type == type)
 			return cp;

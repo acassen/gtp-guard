@@ -351,6 +351,7 @@ struct gtp_ie_f_teid {
 		uint32_t		ipv6[4];
 	};
 } __attribute__((packed));
+#define GTP_IE_F_TEID_V4_LEN				9	/* iface(1)+teid(4)+ipv4(4) */
 #define GTP_TEID_INTERFACE_TYPE_SGW_GTPU	5
 #define GTP_TEID_INTERFACE_TYPE_SGW_GTPC	7
 

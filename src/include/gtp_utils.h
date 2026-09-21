@@ -68,6 +68,7 @@ int gtp_ie_apn_rewrite_oi(struct gtp_ie_apn *, size_t, char *);
 int gtp_ie_apn_rewrite(struct gtp_apn *, struct gtp_ie_apn *, size_t);
 int gtp_ie_f_teid_dump(struct gtp_ie_f_teid *);
 int gtp_dump_ie(uint8_t *, size_t);
+bool gtp_ie_body_len_ok(struct gtp_ie *, uint8_t *, size_t);
 uint8_t *gtp_get_ie_offset(uint8_t, uint8_t *, size_t, size_t);
 uint8_t *gtp_get_ie(uint8_t, struct pkt_buffer *);
 int gtp_foreach_ie(uint8_t, uint8_t *, size_t, uint8_t *,
