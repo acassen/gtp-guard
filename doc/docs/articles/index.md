@@ -6,6 +6,9 @@ hide:
 
 These articles are raw notes on design decisions that surface while hacking on gtp-guard. Each one digs into a specific problem hit during design, implementation, or testing, and documents why a particular approach was picked over the alternatives. They reflect where the project is heading technically.
 
+**[5G UPF: MAP-E Border Relay](5g-upf-mape-border-relay.md)** · *2026-12-13 · 5G*  
+GTP-Guard runs a MAP-E border relay inside the UPF. One rule gives each CE a shared IPv4 address and its own ports, so the relay keeps no state per CE and the access network stays IPv6 only.
+
 **[5G UPF: Smart Session Placement](5g-upf-smart-session-placement.md)** · *2026-04-19 · 5G*  
 Goes beyond single-metric scheduling with trend-based algorithms that track load trajectory, a Weighted Score Composite that blends sessions, load, bandwidth, and PPS into one score, and a Constraint-Based Scheduler that enforces hard limits before delegating to any other algorithm.
 

@@ -1,4 +1,5 @@
 site_name: GTP-Guard
+site_url: https://www.gtp-guard.org
 copyright: Copyright &copy; 2023 - 2026 Alexandre Cassen
 repo_url: https://github.com/acassen/gtp-guard
 repo_name: GTP-Guard
@@ -39,6 +40,7 @@ nav:
   - Home: index.md
   - Articles:
     - articles/index.md
+    - "5G UPF: MAP-E Border Relay": articles/5g-upf-mape-border-relay.md
     - "5G UPF: Smart Session Placement": articles/5g-upf-smart-session-placement.md
     - "5G UPF: From Flow Steering to Session Affinity": articles/5g-upf-from-flow-steering-to-session-affinity.md
     - Per-Core CPU Load Measurement: articles/cpu_load_measurement.md
@@ -53,3 +55,5 @@ plugins:
       assets: true
       assets_fetch: true
       assets_fetch_dir: assets/external
+hooks:
+  - hooks/social_meta.py
