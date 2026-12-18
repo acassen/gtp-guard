@@ -32,6 +32,7 @@ markdown_extensions:
   - pymdownx.superfences
   - def_list
   - tables
+  - md_in_html
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tabbed:
@@ -40,6 +41,7 @@ nav:
   - Home: index.md
   - Articles:
     - articles/index.md
+    - "5G UPF: Full Data-Path Hardware Offload": articles/5g-upf-hardware-offload.md
     - "5G UPF: MAP-E Border Relay": articles/5g-upf-mape-border-relay.md
     - "5G UPF: Smart Session Placement": articles/5g-upf-smart-session-placement.md
     - "5G UPF: From Flow Steering to Session Affinity": articles/5g-upf-from-flow-steering-to-session-affinity.md

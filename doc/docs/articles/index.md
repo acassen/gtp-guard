@@ -6,6 +6,9 @@ hide:
 
 These articles are raw notes on design decisions that surface while hacking on gtp-guard. Each one digs into a specific problem hit during design, implementation, or testing, and documents why a particular approach was picked over the alternatives. They reflect where the project is heading technically.
 
+**[5G UPF: Full Data-Path Hardware Offload](5g-upf-hardware-offload.md)** · *2026-12-18 · 5G*  
+GTP-Guard runs the full data-path of its 5G UPF in a ConnectX-7 pipeline, GTP-U for mobile and MAP-E for FWA, while XDP handles the corner cases.
+
 **[5G UPF: MAP-E Border Relay](5g-upf-mape-border-relay.md)** · *2026-12-13 · 5G*  
 GTP-Guard runs a MAP-E border relay inside the UPF. One rule gives each CE a shared IPv4 address and its own ports, so the relay keeps no state per CE and the access network stays IPv6 only.
 
